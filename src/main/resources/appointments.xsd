@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://hospital.com/appointments"
+           targetNamespace="http://hospital.com/appointments"
+           elementFormDefault="qualified">
+
+    <!-- Book Appointment Request -->
+    <xs:element name="BookAppointmentRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="patientName" type="xs:string"/>
+                <xs:element name="doctorName" type="xs:string"/>
+                <xs:element name="appointmentDate" type="xs:string"/>
+                <xs:element name="department" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Book Appointment Response -->
+    <xs:element name="BookAppointmentResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="appointmentId" type="xs:long"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Get Appointment Details Request -->
+    <xs:element name="GetAppointmentDetailsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="appointmentId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Get Appointment Details Response -->
+    <xs:element name="GetAppointmentDetailsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="appointmentId" type="xs:long"/>
+                <xs:element name="patientName" type="xs:string"/>
+                <xs:element name="doctorName" type="xs:string"/>
+                <xs:element name="appointmentDate" type="xs:string"/>
+                <xs:element name="department" type="xs:string"/>
+                <xs:element name="status" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
